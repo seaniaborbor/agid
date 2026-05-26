@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CardForge Pro | ID Template Studio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            min-height: 100vh;
+            transition: all 0.2s;
+        }
+        /* Light mode (default) */
+        body.light-mode {
+            background: linear-gradient(135deg, #e8f0fe 0%, #d9e4f5 100%);
+            color: #1e293b;
+        }
+        body.light-mode .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        body.light-mode .panel-header {
+            background: #fef7e0;
+            border-bottom: 2px solid #ffc107;
+            color: #5a3e1b;
+        }
+        body.light-mode .section-badge {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        body.light-mode .btn-outline-theme {
+            border-color: #ffb347;
+            color: #b45f06;
+        }
+        body.light-mode .btn-outline-theme:hover {
+            background: #fff0db;
+        }
+        /* Dark mode */
+        body.dark-mode {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+        }
+        body.dark-mode .glass-card {
+            background: rgba(30, 41, 59, 0.95);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,200,100,0.2);
+        }
+        body.dark-mode .panel-header {
+            background: #2d3a48;
+            border-bottom: 2px solid #f59e0b;
+            color: #ffdfa5;
+        }
+        body.dark-mode .section-badge {
+            background: #334155;
+            color: #fbbf24;
+            border-left-color: #f59e0b;
+        }
+        body.dark-mode .form-control, body.dark-mode .form-select {
+            background-color: #1e293b;
+            border-color: #475569;
+            color: #f1f5f9;
+        }
+        body.dark-mode .form-control:focus, body.dark-mode .form-select:focus {
+            background-color: #334155;
+            color: white;
+        }
+        body.dark-mode .btn-outline-theme {
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+        body.dark-mode .btn-outline-theme:hover {
+            background: #f59e0b20;
+        }
+        body.dark-mode .alert-light {
+            background-color: #334155;
+            color: #e2e8f0;
+            border: none;
+        }
+        /* Shared styles */
+        .glass-card {
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .panel-header {
+            padding: 14px 24px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .scroll-area {
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .scroll-area::-webkit-scrollbar { width: 5px; }
+        .scroll-area::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
+        .scroll-area::-webkit-scrollbar-thumb { background: #ff9f4a; border-radius: 10px; }
+        body.dark-mode .scroll-area::-webkit-scrollbar-track { background: #2d3a48; }
+        
+        .section-badge {
+            border-left: 5px solid #ff8c00;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin: 18px 0 12px 0;
+            font-weight: bold;
+        }
+        .coord-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        canvas {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: 2px solid #ffc107;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        .template-pill {
+            background: #2d3e2b;
+            color: #ffdfa5;
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .template-pill:hover {
+            background: #ff9f4a;
+            color: #1e2a1e;
+            transform: scale(1.02);
+        }
+        .active-template {
+            background: #ff8c00;
+            color: white;
+            box-shadow: 0 0 0 2px white;
+        }
+        .btn-gold {
+            background: linear-gradient(95deg, #f9a826, #ff7800);
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(255,120,0,0.4);
+            color: white;
+        }
+        .theme-toggle {
+            cursor: pointer;
+            background: rgba(0,0,0,0.2);
+            border-radius: 40px;
+            padding: 5px 12px;
+            transition: 0.2s;
+        }
+        .nav-tabs .nav-link {
+            border: none;
+            font-weight: 600;
+            color: inherit;
+            border-radius: 40px;
+            padding: 8px 20px;
+        }
+        .nav-tabs .nav-link.active {
+            background: #ff8c00;
+            color: white;
+        }
+        body.dark-mode .nav-tabs .nav-link.active {
+            background: #f59e0b;
+        }
+        .preview-img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #ffb347;
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+<div class="container py-3 py-lg-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <i class="fas fa-id-card fa-3x text-warning"></i>
+            <div>
+                <h1 class="display-6 fw-bold mb-0" style="background: linear-gradient(135deg, #FFD166, #FF9F4A); -webkit-background-clip: text; background-clip: text; color: transparent;">CARD FORGE PRO</h1>
+                <p class="text-muted small">Intelligent ID Template Studio</p>
+            </div>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <div class="theme-toggle" id="themeToggleBtn">
+                <i class="fas fa-sun me-1" id="themeIcon"></i>
+                <span id="themeText">Light</span>
+            </div>
+            <span class="badge bg-dark text-warning px-3 py-2"><i class="fas fa-database"></i> Local Templates</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Main Editor Panel -->
+        <div class="col-lg-7">
+            <div class="glass-card">
+                <div class="panel-header d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-credit-card me-2"></i> ID Canvas</span>
+                    <small class="text-muted">1072x672 px</small>
+                </div>
+                <div class="p-3 text-center">
+                    <canvas id="idCanvas" width="1072" height="672" style="width:100%; height:auto; background:#eef2f5;"></canvas>
+                    <div class="mt-2 d-flex justify-content-center gap-2">
+                        <button id="refreshCanvasBtn" class="btn btn-sm btn-gold px-3"><i class="fas fa-sync-alt"></i> Refresh</button>
+                        <button id="downloadPngBtn" class="btn btn-sm btn-success px-3"><i class="fas fa-download"></i> Export PNG</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Tabs (Designer + Templates) -->
+        <div class="col-lg-5">
+            <div class="glass-card">
+                <ul class="nav nav-tabs pt-2 px-3" id="proTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="design-tab" data-bs-toggle="tab" data-bs-target="#design" type="button" role="tab"><i class="fas fa-sliders-h me-1"></i> Designer</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="templates-tab" data-bs-toggle="tab" data-bs-target="#templates" type="button" role="tab"><i class="fas fa-layer-group me-1"></i> Templates</button>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <!-- DESIGN TAB -->
+                    <div class="tab-pane fade show active" id="design" role="tabpanel">
+                        <div class="scroll-area">
+                            <!-- Background upload -->
+                            <div class="section-badge"><i class="fas fa-image"></i> 1. Background Template</div>
+                            <input type="file" id="bgTemplateUpload" class="form-control form-control-sm mb-2" accept="image/jpeg,image/png">
+                            <div id="bgPreview" class="small text-muted mb-2"></div>
+
+                            <div class="section-badge"><i class="fas fa-user-circle"></i> 2. Student Photo</div>
+                            <input type="file" id="studentPhotoUpload" class="form-control form-control-sm mb-2" accept="image/*">
+                            <div id="photoPreviewArea" class="mb-2"></div>
+
+                            <!-- Text Styling -->
+                            <div class="section-badge"><i class="fas fa-font"></i> Typography</div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-4"><label class="small">Name Font</label><select id="nameFont" class="form-select form-select-sm"><option value="Arial">Arial</option><option value="Segoe UI">Segoe UI</option><option value="Poppins">Poppins</option><option value="Montserrat">Montserrat</option></select></div>
+                                <div class="col-4"><label class="small">ID Font</label><select id="idFont" class="form-select form-select-sm"><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Monaco">Monaco</option></select></div>
+                                <div class="col-4"><label class="small">Signature Font</label><select id="sigFont" class="form-select form-select-sm"><option value="Brush Script MT">Brush Script</option><option value="Comic Sans MS">Comic Sans</option></select></div>
+                            </div>
+                            <div class="coord-row">
+                                <div><label>Name Size</label><input type="number" id="nameSize" class="form-control form-control-sm rounded-pill" value="34" step="2"></div>
+                                <div><label>ID Size</label><input type="number" id="idSize" class="form-control form-control-sm rounded-pill" value="48" step="2"></div>
+                                <div><label>Sig Size</label><input type="number" id="sigSize" class="form-control form-control-sm rounded-pill" value="52" step="2"></div>
+                                <div><label>Name Color</label><input type="color" id="nameColor" value="#1c184a"></div>
+                                <div><label>ID Color</label><input type="color" id="idColor" value="#3b2d88"></div>
+                                <div><label>Sig Color</label><input type="color" id="sigColor" value="#222222"></div>
+                            </div>
+
+                            <div class="section-badge"><i class="fas fa-arrows-alt"></i> Photo Positioning</div>
+                            <div class="coord-row">
+                                <div><label>X</label><input type="range" id="imgX" min="0" max="1000" value="655" class="form-range"></div>
+                                <div><label>Y</label><input type="range" id="imgY" min="0" max="700" value="112" class="form-range"></div>
+                                <div><label>Width</label><input type="range" id="imgW" min="50" max="500" value="320" class="form-range"></div>
+                                <div><label>Height</label><input type="range" id="imgH" min="50" max="500" value="355" class="form-range"></div>
+                            </div>
+
+                            <div class="section-badge"><i class="fas fa-text-height"></i> Text Coordinates</div>
+                            <div class="coord-row">
+                                <div><label>Name X</label><input type="range" id="nameX" min="0" max="1000" value="105" class="form-range"></div><div><label>Name Y</label><input type="range" id="nameY" min="0" max="700" value="315" class="form-range"></div>
+                                <div><label>ID X</label><input type="range" id="idX" min="0" max="1000" value="210" class="form-range"></div><div><label>ID Y</label><input type="range" id="idY" min="0" max="700" value="370" class="form-range"></div>
+                                <div><label>Sig X</label><input type="range" id="sigX" min="0" max="1000" value="100" class="form-range"></div><div><label>Sig Y</label><input type="range" id="sigY" min="0" max="700" value="445" class="form-range"></div>
+                            </div>
+
+                            <div class="section-badge"><i class="fas fa-id-card"></i> Student Data</div>
+                            <input type="text" id="studentName" class="form-control form-control-sm rounded-pill mb-2" placeholder="Full Name" value="ABRAHAM BARBA">
+                            <input type="text" id="studentId" class="form-control form-control-sm rounded-pill" placeholder="ID Number" value="2101215001">
+                            
+                            <div class="d-grid gap-2 mt-3">
+                                <button id="resetPositionsBtn" class="btn btn-outline-secondary btn-sm rounded-pill"><i class="fas fa-undo-alt"></i> Reset Positions & Sizes</button>
+                            </div>
+                            <div class="alert alert-light small mt-3 border"><i class="fas fa-magic text-warning"></i> Adjust everything – then go to Templates tab to save this configuration + background.</div>
+                        </div>
+                    </div>
+
+                    <!-- TEMPLATES TAB (with background storage) -->
+                    <div class="tab-pane fade" id="templates" role="tabpanel">
+                        <div class="scroll-area">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0"><i class="fas fa-cubes"></i> Saved Templates</h6>
+                                <button id="saveTemplateMasterBtn" class="btn btn-sm btn-gold rounded-pill"><i class="fas fa-save"></i> Save Current</button>
+                            </div>
+                            <div id="templateLibraryList" class="mb-4" style="min-height: 120px;">
+                                <!-- dynamic template cards -->
+                            </div>
+                            <hr>
+                            <div class="text-center small text-muted">
+                                <i class="fas fa-database"></i> Templates include: Background image (Base64), fonts, colors, positions & sizes.<br>
+                                Click any template to load fully.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // ---------- DOM elements ----------
+    const canvas = document.getElementById("idCanvas");
+    const ctx = canvas.getContext("2d");
+    
+    // Assets
+    let bgImage = null;         // background template
+    let studentPhoto = null;
+    let currentBgDataURL = null; // for saving in templates
+    
+    // Inputs
+    const bgUpload = document.getElementById("bgTemplateUpload");
+    const photoUpload = document.getElementById("studentPhotoUpload");
+    const studentNameInput = document.getElementById("studentName");
+    const studentIdInput = document.getElementById("studentId");
+    const refreshBtn = document.getElementById("refreshCanvasBtn");
+    const downloadBtn = document.getElementById("downloadPngBtn");
+    const resetPosBtn = document.getElementById("resetPositionsBtn");
+    const saveTemplateBtn = document.getElementById("saveTemplateMasterBtn");
+    const templateContainer = document.getElementById("templateLibraryList");
+    
+    // Helper functions
+    function getVal(id) { return parseInt(document.getElementById(id).value) || 0; }
+    function toTitleCase(str) { if(!str) return ""; return str.toLowerCase().replace(/\b\w/g, l=>l.toUpperCase()); }
+    
+    // DRAW ENGINE (clean, no extra footer badges)
+    function drawCard() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (bgImage && bgImage.complete && bgImage.naturalWidth > 0) {
+            ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+        } else {
+            const grad = ctx.createLinearGradient(0,0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#334155');
+            grad.addColorStop(1, '#1e293b');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0,0, canvas.width, canvas.height);
+            ctx.fillStyle = "#aaa";
+            ctx.font = "18px 'Segoe UI'";
+            ctx.fillText("Upload Background Template", canvas.width/2-130, canvas.height/2);
+        }
+        
+        if (studentPhoto && studentPhoto.complete && studentPhoto.naturalWidth > 0) {
+            try { ctx.drawImage(studentPhoto, getVal("imgX"), getVal("imgY"), getVal("imgW"), getVal("imgH")); } catch(e) {}
+        }
+        
+        let fullName = studentNameInput.value.trim() || "STUDENT NAME";
+        let studentID = studentIdInput.value.trim() || "ID NUMBER";
+        
+        ctx.font = `bold ${getVal("nameSize")}px "${document.getElementById("nameFont").value}", 'Segoe UI'`;
+        ctx.fillStyle = document.getElementById("nameColor").value;
+        ctx.fillText(fullName.toUpperCase(), getVal("nameX"), getVal("nameY"));
+        
+        ctx.font = `${getVal("idSize")}px "${document.getElementById("idFont").value}", monospace`;
+        ctx.fillStyle = document.getElementById("idColor").value;
+        ctx.fillText(studentID, getVal("idX"), getVal("idY"));
+        
+        ctx.font = `italic ${getVal("sigSize")}px "${document.getElementById("sigFont").value}", cursive`;
+        ctx.fillStyle = document.getElementById("sigColor").value;
+        ctx.fillText(toTitleCase(fullName), getVal("sigX"), getVal("sigY"));
+        
+        // subtle watermark
+        ctx.font = "9px 'Segoe UI'";
+        ctx.fillStyle = "#a0aec0";
+        ctx.fillText("CardForge Pro", canvas.width-90, canvas.height-12);
+    }
+    
+    function refresh() { drawCard(); }
+    
+    // attach listeners
+    function bindAllEvents() {
+        const ids = ["nameFont","idFont","sigFont","nameSize","idSize","sigSize","nameColor","idColor","sigColor",
+                     "imgX","imgY","imgW","imgH","nameX","nameY","idX","idY","sigX","sigY","studentName","studentId"];
+        ids.forEach(id => {
+            const el = document.getElementById(id);
+            if(el) el.addEventListener("input", () => refresh());
+        });
+        refreshBtn.addEventListener("click", () => { refresh(); Swal.fire('Refreshed', 'Preview updated', 'success'); });
+    }
+    
+    // Background upload
+    bgUpload.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                bgImage = img;
+                currentBgDataURL = ev.target.result;
+                refresh();
+                document.getElementById("bgPreview").innerHTML = `<span class="text-success"><i class="fas fa-check-circle"></i> Background loaded</span>`;
+                Swal.fire('Background Set', 'Template image ready', 'success');
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+    
+    photoUpload.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                studentPhoto = img;
+                refresh();
+                document.getElementById("photoPreviewArea").innerHTML = `<img src="${ev.target.result}" class="preview-img"> <span class="small text-success">photo ready</span>`;
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+    
+    resetPosBtn.addEventListener("click", () => {
+        const defaults = { imgX:655, imgY:112, imgW:320, imgH:355, nameX:105, nameY:315, idX:210, idY:370, sigX:100, sigY:445 };
+        for(let [k,v] of Object.entries(defaults)) document.getElementById(k).value = v;
+        refresh();
+        Swal.fire('Reset', 'Default positions restored', 'info');
+    });
+    
+    downloadBtn.addEventListener("click", () => {
+        const id = studentIdInput.value.trim() || "card";
+        refresh();
+        setTimeout(() => {
+            const link = document.createElement('a');
+            link.download = `CardForge_${id}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+            Swal.fire('Exported', `Saved as CardForge_${id}.png`, 'success');
+        }, 100);
+    });
+    
+    // ---------- TEMPLATE SYSTEM WITH BACKGROUND (LocalStorage) ----------
+    let templates = [];
+    
+    function getCurrentConfig() {
+        return {
+            nameFont: document.getElementById("nameFont").value,
+            idFont: document.getElementById("idFont").value,
+            sigFont: document.getElementById("sigFont").value,
+            nameSize: getVal("nameSize"), idSize: getVal("idSize"), sigSize: getVal("sigSize"),
+            nameColor: document.getElementById("nameColor").value,
+            idColor: document.getElementById("idColor").value,
+            sigColor: document.getElementById("sigColor").value,
+            imgX: getVal("imgX"), imgY: getVal("imgY"), imgW: getVal("imgW"), imgH: getVal("imgH"),
+            nameX: getVal("nameX"), nameY: getVal("nameY"),
+            idX: getVal("idX"), idY: getVal("idY"),
+            sigX: getVal("sigX"), sigY: getVal("sigY"),
+            backgroundDataURL: currentBgDataURL || null   // save background image
+        };
+    }
+    
+    function applyTemplateConfig(cfg) {
+        document.getElementById("nameFont").value = cfg.nameFont || "Arial";
+        document.getElementById("idFont").value = cfg.idFont || "Georgia";
+        document.getElementById("sigFont").value = cfg.sigFont || "Brush Script MT";
+        document.getElementById("nameSize").value = cfg.nameSize || 34;
+        document.getElementById("idSize").value = cfg.idSize || 48;
+        document.getElementById("sigSize").value = cfg.sigSize || 52;
+        document.getElementById("nameColor").value = cfg.nameColor || "#1c184a";
+        document.getElementById("idColor").value = cfg.idColor || "#3b2d88";
+        document.getElementById("sigColor").value = cfg.sigColor || "#222222";
+        document.getElementById("imgX").value = cfg.imgX || 655;
+        document.getElementById("imgY").value = cfg.imgY || 112;
+        document.getElementById("imgW").value = cfg.imgW || 320;
+        document.getElementById("imgH").value = cfg.imgH || 355;
+        document.getElementById("nameX").value = cfg.nameX || 105;
+        document.getElementById("nameY").value = cfg.nameY || 315;
+        document.getElementById("idX").value = cfg.idX || 210;
+        document.getElementById("idY").value = cfg.idY || 370;
+        document.getElementById("sigX").value = cfg.sigX || 100;
+        document.getElementById("sigY").value = cfg.sigY || 445;
+        
+        if (cfg.backgroundDataURL) {
+            const img = new Image();
+            img.onload = () => {
+                bgImage = img;
+                currentBgDataURL = cfg.backgroundDataURL;
+                refresh();
+            };
+            img.src = cfg.backgroundDataURL;
+        } else {
+            bgImage = null;
+            currentBgDataURL = null;
+            refresh();
+        }
+        refresh();
+    }
+    
+    function saveTemplatesToStorage() {
+        localStorage.setItem("cardforge_pro_templates", JSON.stringify(templates));
+    }
+    
+    function loadTemplatesFromStorage() {
+        const stored = localStorage.getItem("cardforge_pro_templates");
+        if(stored) {
+            templates = JSON.parse(stored);
+        } else {
+            templates = [];
+        }
+        renderTemplateLibrary();
+    }
+    
+    function renderTemplateLibrary() {
+        if(!templateContainer) return;
+        if(templates.length === 0) {
+            templateContainer.innerHTML = `<div class="alert alert-secondary text-center small">No saved templates. Design your card and click "Save Current".</div>`;
+            return;
+        }
+        templateContainer.innerHTML = "";
+        templates.forEach((tpl, idx) => {
+            const card = document.createElement("div");
+            card.className = "d-flex justify-content-between align-items-center bg-dark bg-opacity-10 rounded-3 p-2 mb-2";
+            card.style.cursor = "pointer";
+            const info = document.createElement("div");
+            info.innerHTML = `<i class="fas fa-id-card me-2 text-warning"></i><strong>${escapeHtml(tpl.name)}</strong><div class="small text-muted">${tpl.config.backgroundDataURL ? "BG ✓" : "No BG"} | fonts: ${tpl.config.nameFont}</div>`;
+            info.addEventListener("click", () => {
+                applyTemplateConfig(tpl.config);
+                Swal.fire('Template Loaded', `"${tpl.name}" applied`, 'success');
+            });
+            const delBtn = document.createElement("button");
+            delBtn.className = "btn btn-sm btn-outline-danger rounded-circle";
+            delBtn.innerHTML = '<i class="fas fa-trash"></i>';
+            delBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                Swal.fire({ title: 'Delete template?', text: `Remove "${tpl.name}"`, icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', confirmButtonText: 'Delete' }).then((res) => {
+                    if(res.isConfirmed) {
+                        templates.splice(idx,1);
+                        saveTemplatesToStorage();
+                        renderTemplateLibrary();
+                        Swal.fire('Deleted', '', 'info');
+                    }
+                });
+            });
+            card.appendChild(info);
+            card.appendChild(delBtn);
+            templateContainer.appendChild(card);
+        });
+    }
+    
+    function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    
+    saveTemplateBtn.addEventListener("click", async () => {
+        const { value: tName } = await Swal.fire({
+            title: 'Save Template',
+            input: 'text',
+            inputLabel: 'Template Name',
+            inputValue: `Template ${templates.length+1}`,
+            showCancelButton: true,
+            confirmButtonText: 'Save'
+        });
+        if(tName) {
+            const config = getCurrentConfig();
+            templates.push({ name: tName, config: config });
+            saveTemplatesToStorage();
+            renderTemplateLibrary();
+            Swal.fire('Saved!', `"${tName}" stored with background & all settings`, 'success');
+        }
+    });
+    
+    // ---------- DARK / LIGHT MODE ----------
+    const themeToggle = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeText = document.getElementById("themeText");
+    function setTheme(theme) {
+        if(theme === 'dark') {
+            document.body.classList.remove('light-mode');
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('cardforge_theme', 'dark');
+            themeIcon.className = "fas fa-moon me-1";
+            themeText.innerText = "Dark";
+        } else {
+            document.body.classList.remove('dark-mode');
+            document.body.classList.add('light-mode');
+            localStorage.setItem('cardforge_theme', 'light');
+            themeIcon.className = "fas fa-sun me-1";
+            themeText.innerText = "Light";
+        }
+    }
+    const savedTheme = localStorage.getItem('cardforge_theme');
+    if(savedTheme === 'dark') setTheme('dark'); else setTheme('light');
+    themeToggle.addEventListener("click", () => {
+        const isDark = document.body.classList.contains('dark-mode');
+        setTheme(isDark ? 'light' : 'dark');
+    });
+    
+    // INIT
+    bindAllEvents();
+    loadTemplatesFromStorage();
+    refresh();
+</script>
+</body>
+</html>

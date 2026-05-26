@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grace Assembly | Student ID Portal 2025/2026</title>
+  <!-- Bootstrap 5 + Icons + Animate.css + AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f8f9fc 0%, #eef2f7 100%);
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+      padding-bottom: 3rem;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .school-badge {
+      background: linear-gradient(135deg, #1e3c2c, #2a6e3b);
+      border-radius: 40px;
+      padding: 6px 18px;
+      color: gold;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+    }
+
+    .hero-icon {
+      background: rgba(255, 193, 7, 0.15);
+      width: 60px;
+      height: 60px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .student-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      border-radius: 48px;
+      border: none;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .student-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 28px 40px -15px rgba(0, 0, 0, 0.25);
+    }
+
+    .profile-img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      transition: 0.2s;
+      background: #f0f2f5;
+    }
+
+    .id-badge {
+      background: #1e2a3a;
+      font-family: monospace;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-radius: 40px;
+      padding: 8px 20px;
+      display: inline-block;
+      font-size: 1.1rem;
+    }
+
+    .list-group-student {
+      cursor: pointer;
+      transition: all 0.2s;
+      border-left: 4px solid transparent;
+    }
+
+    .list-group-student:hover {
+      background-color: #fff7e6;
+      border-left: 4px solid #ffc107;
+      transform: translateX(6px);
+    }
+
+    .search-section {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(8px);
+      border-radius: 56px;
+      padding: 8px 8px 8px 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-fancy {
+      background: linear-gradient(95deg, #ffb347, #ff8c00);
+      border: none;
+      border-radius: 60px;
+      padding: 10px 24px;
+      font-weight: 600;
+      transition: 0.2s;
+      color: white;
+    }
+
+    .btn-fancy:hover {
+      background: linear-gradient(95deg, #ff9f2e, #f57c00);
+      transform: scale(0.97);
+      box-shadow: 0 6px 14px rgba(255, 140, 0, 0.4);
+    }
+
+    .btn-outline-fancy {
+      border-radius: 60px;
+      border: 1px solid #ffb347;
+      color: #b45f06;
+      transition: 0.2s;
+    }
+
+    .btn-outline-fancy:hover {
+      background: #ffb34720;
+      border-color: #ff8c00;
+    }
+
+    .gender-badge-male {
+      background: #2196f320;
+      color: #1565c0;
+      border-radius: 40px;
+      padding: 4px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .gender-badge-female {
+      background: #e91e6320;
+      color: #c2185b;
+      border-radius: 40px;
+      padding: 4px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    footer {
+      font-size: 0.85rem;
+      border-top: 1px dashed rgba(0, 0, 0, 0.08);
+    }
+
+    .active-highlight {
+      background-color: #fff0db !important;
+      border-left: 4px solid #ff9800 !important;
+    }
+
+    @media (max-width: 768px) {
+      .profile-img {
+        width: 120px;
+        height: 120px;
+      }
+      .search-section {
+        flex-direction: column;
+        background: white;
+        border-radius: 32px;
+        padding: 16px;
+      }
+    }
+
+    /* scrollbar */
+    .list-group::-webkit-scrollbar {
+      width: 6px;
+    }
+    .list-group::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    .list-group::-webkit-scrollbar-thumb {
+      background: #ffb347;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar glass-nav py-3">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3 flex-wrap">
+      <div class="hero-icon">
+        <i class="fas fa-graduation-cap fa-2x text-warning"></i>
+      </div>
+      <div>
+        <h4 class="mb-0 fw-bold" style="color:#1a472a;">Grace Assembly of God</h4>
+        <p class="mb-0 small text-muted">Mission School · New Georgia, Gardnersville</p>
+      </div>
+      <div class="ms-auto">
+        <span class="school-badge"><i class="far fa-calendar-alt me-1"></i> 2025/2026 ACADEMIC YEAR</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4 py-md-5">
+  <div class="text-center mb-5" data-aos="fade-up" data-aos-duration="800">
+    <h1 class="display-5 fw-bold" style="color: #153e29;">📸 Student ID Gallery</h1>
+    <p class="lead text-secondary">Grade 12 · WASSCE Examination Candidates 2026</p>
+    <div class="d-flex justify-content-center gap-2 mt-2">
+      <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"><i class="fas fa-id-card"></i> Enter ID</span>
+      <span class="badge bg-light text-dark border px-3 py-2 rounded-pill"><i class="fas fa-list-ul"></i> Click to explore</span>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- LEFT COLUMN: Search + Profile -->
+    <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+      <div class="student-card p-4 p-md-5">
+        <div class="text-center mb-3">
+          <i class="fas fa-id-card fa-2x text-warning mb-2"></i>
+          <h3 class="h4 fw-semibold">🔍 Candidate Lookup</h3>
+          <p class="text-muted small">Enter 10-digit ID (e.g., 2101215001)</p>
+        </div>
+        <div class="search-section d-flex align-items-center gap-2">
+          <input type="text" id="studentIdInput" class="form-control form-control-lg border-0 bg-transparent" placeholder="2101215XXX" style="font-family: monospace; font-size: 1.1rem;" autocomplete="off">
+          <button id="searchBtn" class="btn btn-fancy px-4"><i class="fas fa-magnifying-glass me-1"></i> Verify</button>
+        </div>
+        <div id="errorMessage" class="alert alert-danger mt-3 rounded-4" style="display: none;" role="alert">
+          <i class="fas fa-exclamation-triangle me-2"></i> Student ID not found!
+        </div>
+
+        <div id="studentInfoPanel" class="mt-5 text-center">
+          <div class="py-4 text-muted" id="placeholderInfo">
+            <i class="fas fa-user-graduate fa-4x mb-3 opacity-50"></i>
+            <p class="mb-0">✨ Enter student ID to view details<br>Photo & credentials will appear</p>
+          </div>
+          <div id="liveStudentCard" style="display: none;">
+            <div class="d-flex justify-content-center mb-3">
+              <img id="studentPhoto" class="profile-img" src="" alt="Student Portrait">
+            </div>
+            <h3 id="studentName" class="fw-bold mt-2" style="color:#2c5a2e;"></h3>
+            <div class="mb-2">
+              <span class="id-badge text-white" id="studentIdDisplay"></span>
+            </div>
+            <div class="d-flex justify-content-center gap-2 mt-2 mb-3">
+              <span id="studentGenderBadge" class="px-3 py-1 rounded-pill small fw-semibold"></span>
+              <span class="badge bg-light text-dark p-2 rounded-pill"><i class="fas fa-cake-candles"></i> <span id="studentDOB"></span></span>
+            </div>
+            <div class="row mt-2 g-2 justify-content-center">
+              <div class="col-auto"><span class="badge bg-light text-dark p-2 rounded-pill"><i class="fas fa-school"></i> Grade 12</span></div>
+              <div class="col-auto"><span class="badge bg-light text-dark p-2 rounded-pill"><i class="fas fa-calendar"></i> WASSCE 2026</span></div>
+            </div>
+            <hr class="my-3">
+            <p class="text-secondary"><i class="fas fa-map-pin me-1"></i> Grace Assembly of God Mission School, Gardnersville</p>
+            <div class="mt-2">
+              <i class="fas fa-check-circle text-success"></i> <span class="small">Verified Candidate · Session 2025/2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Student List -->
+    <div class="col-lg-6" data-aos="fade-left" data-aos-delay="150">
+      <div class="student-card p-4" style="border-radius: 40px;">
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+          <h4 class="mb-0 fw-bold"><i class="fas fa-users-viewfinder me-2 text-warning"></i>All Candidates</h4>
+          <span class="badge bg-secondary rounded-pill" id="studentCountBadge">--</span>
+        </div>
+        <div class="mb-3">
+          <input type="text" id="studentListFilter" class="form-control rounded-pill" placeholder="🔎 Filter by name or ID ...">
+        </div>
+        <div class="list-group" style="max-height: 480px; overflow-y: auto; border-radius: 28px;" id="studentsListContainer">
+          <div class="text-center p-4"><div class="spinner-border text-warning" role="status"></div></div>
+        </div>
+        <div class="mt-3 text-center small text-muted">
+          <i class="fas fa-hand-pointer"></i> Click any student to load instantly
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="container mt-5 pt-3 text-center text-muted">
+  <p>© Grace Assembly of God Mission School — New Georgia, Gardnersville. <br> <i class="fas fa-images"></i> Photos should be named <strong>ID.jpg</strong> (e.g., 2101215001.jpg) in the same folder as index.html</p>
+  <p class="small">Total Enrolled: <strong>54 Students</strong> | Academic Year 2025/2026</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ once: true, duration: 600, easing: 'ease-out-sine' });
+
+  // Complete student data from Excel (54 students: 2101215001 - 2101215054)
+  const studentsRaw = [
+    { id: "2101215001", surname: "BARBA", firstname: "ABRAHAM", othername: "", gender: "Male", dob: "2005-08-18", fullName: "ABRAHAM BARBA" },
+    { id: "2101215002", surname: "BEN", firstname: "ELIJAH", othername: "", gender: "Male", dob: "2005-08-12", fullName: "ELIJAH BEN" },
+    { id: "2101215003", surname: "BLADEE", firstname: "HUGH", othername: "T K JR", gender: "Male", dob: "2005-04-10", fullName: "HUGH BLADEE T K JR" },
+    { id: "2101215004", surname: "BROWN", firstname: "AMOS", othername: "", gender: "Male", dob: "2005-01-26", fullName: "AMOS BROWN" },
+    { id: "2101215005", surname: "BROWN", firstname: "LOVETEE", othername: "P", gender: "Female", dob: "2002-12-25", fullName: "LOVETEE P BROWN" },
+    { id: "2101215006", surname: "CHELLEH", firstname: "JOYCE", othername: "", gender: "Female", dob: "2007-04-06", fullName: "JOYCE CHELLEH" },
+    { id: "2101215007", surname: "COOPER", firstname: "PATRICK", othername: "", gender: "Male", dob: "2008-05-06", fullName: "PATRICK COOPER" },
+    { id: "2101215008", surname: "DOLO", firstname: "SOLOMON", othername: "S", gender: "Female", dob: "2001-04-02", fullName: "SOLOMON S DOLO" },
+    { id: "2101215009", surname: "FAHNBULLEH", firstname: "MIATTA", othername: "", gender: "Female", dob: "2001-02-18", fullName: "MIATTA FAHNBULLEH" },
+    { id: "2101215010", surname: "FAHNBULLEH", firstname: "MOUSTAPHE", othername: "S", gender: "Male", dob: "2007-03-23", fullName: "MOUSTAPHE S FAHNBULLEH" },
+    { id: "2101215011", surname: "FAYIAH", firstname: "HONEST", othername: "S", gender: "Male", dob: "2004-01-28", fullName: "HONEST S FAYIAH" },
+    { id: "2101215012", surname: "FREEMAN", firstname: "JOHN", othername: "", gender: "Male", dob: "2005-11-16", fullName: "JOHN FREEMAN" },
+    { id: "2101215013", surname: "FREMINA", firstname: "BARCHU", othername: "", gender: "Female", dob: "2005-05-05", fullName: "BARCHU FREMINA" },
+    { id: "2101215014", surname: "GARSINEE", firstname: "JOSHUA", othername: "N", gender: "Male", dob: "2002-12-27", fullName: "JOSHUA N GARSINEE" },
+    { id: "2101215015", surname: "HARRIS", firstname: "JANET", othername: "J", gender: "Female", dob: "2003-12-25", fullName: "JANET J HARRIS" },
+    { id: "2101215016", surname: "HENRY", firstname: "PRINCE", othername: "J", gender: "Male", dob: "2004-02-14", fullName: "PRINCE J HENRY" },
+    { id: "2101215017", surname: "HILLS", firstname: "DAVIDLYN", othername: "", gender: "Female", dob: "2007-11-03", fullName: "DAVIDLYN HILLS" },
+    { id: "2101215018", surname: "HORACE", firstname: "HEZEKIAK", othername: "", gender: "Male", dob: "2007-02-10", fullName: "HEZEKIAK HORACE" },
+    { id: "2101215019", surname: "HOWARD", firstname: "KELVIN", othername: "", gender: "Male", dob: "2003-03-07", fullName: "KELVIN HOWARD" },
+    { id: "2101215020", surname: "JAH", firstname: "HANNAH", othername: "D", gender: "Female", dob: "2005-01-29", fullName: "HANNAH D JAH" },
+    { id: "2101215021", surname: "JOHNNY", firstname: "EMMANUEL", othername: "JR", gender: "Male", dob: "2004-11-21", fullName: "EMMANUEL JOHNNY JR" },
+    { id: "2101215022", surname: "JOHNSON", firstname: "PRAISE", othername: "F", gender: "Male", dob: "2003-05-05", fullName: "PRAISE F JOHNSON" },
+    { id: "2101215023", surname: "KAMARA", firstname: "SHIRK", othername: "S", gender: "Male", dob: "2007-04-16", fullName: "SHIRK S KAMARA" },
+    { id: "2101215024", surname: "KARNGUOM", firstname: "JEROME", othername: "K", gender: "Male", dob: "2007-12-28", fullName: "JEROME K KARNGUOM" },
+    { id: "2101215025", surname: "KARTEE", firstname: "MAYBED", othername: "Y", gender: "Female", dob: "2004-11-05", fullName: "MAYBED Y KARTEE" },
+    { id: "2101215026", surname: "KHAKIE", firstname: "LYDIA", othername: "P", gender: "Female", dob: "2007-10-12", fullName: "LYDIA P KHAKIE" },
+    { id: "2101215027", surname: "LAHAI", firstname: "BENEDICT", othername: "", gender: "Male", dob: "2005-04-02", fullName: "BENEDICT LAHAI" },
+    { id: "2101215028", surname: "LARRY", firstname: "GUADOSEH", othername: "J", gender: "Male", dob: "2006-06-02", fullName: "GUADOSEH J LARRY" },
+    { id: "2101215029", surname: "LORUGAL", firstname: "HAWA", othername: "P", gender: "Female", dob: "2005-09-04", fullName: "HAWA P LORUGAL" },
+    { id: "2101215030", surname: "MANJOE", firstname: "DAVID", othername: "S", gender: "Male", dob: "2004-02-02", fullName: "DAVID S MANJOE" },
+    { id: "2101215031", surname: "MANKER", firstname: "OBEDIAH", othername: "", gender: "Male", dob: "2003-03-15", fullName: "OBEDIAH MANKER" },
+    { id: "2101215032", surname: "MASSAQUOI", firstname: "ASHBELL", othername: "P", gender: "Female", dob: "2006-07-17", fullName: "ASHBELL P MASSAQUOI" },
+    { id: "2101215033", surname: "MINIKON", firstname: "PRINCE", othername: "R", gender: "Male", dob: "2004-09-21", fullName: "PRINCE R MINIKON" },
+    { id: "2101215034", surname: "NYEPAN", firstname: "KELVIN", othername: "M", gender: "Male", dob: "2009-01-12", fullName: "KELVIN M NYEPAN" },
+    { id: "2101215035", surname: "PAWAH", firstname: "EZEKIEL", othername: "T", gender: "Male", dob: "2006-02-19", fullName: "EZEKIEL T PAWAH" },
+    { id: "2101215036", surname: "PAWAH", firstname: "JEREMIAH", othername: "", gender: "Male", dob: "2005-05-28", fullName: "JEREMIAH PAWAH" },
+    { id: "2101215037", surname: "PAYE", firstname: "COMFORT", othername: "", gender: "Female", dob: "2002-05-02", fullName: "COMFORT PAYE" },
+    { id: "2101215038", surname: "POSIN", firstname: "ALFREDA", othername: "M", gender: "Female", dob: "2004-08-22", fullName: "ALFREDA M POSIN" },
+    { id: "2101215039", surname: "SANOE", firstname: "KADIATU", othername: "A", gender: "Female", dob: "2007-03-17", fullName: "KADIATU A SANOE" },
+    { id: "2101215040", surname: "SAYDEE", firstname: "SURPRISE", othername: "M", gender: "Female", dob: "2004-08-24", fullName: "SURPRISE M SAYDEE" },
+    { id: "2101215041", surname: "SAYE", firstname: "DIAMOND", othername: "", gender: "Female", dob: "2006-01-22", fullName: "DIAMOND SAYE" },
+    { id: "2101215042", surname: "SHERIFF", firstname: "SANDO", othername: "", gender: "Female", dob: "2005-06-02", fullName: "SANDO SHERIFF" },
+    { id: "2101215043", surname: "SMITH", firstname: "JERALINE", othername: "", gender: "Female", dob: "2005-11-29", fullName: "JERALINE SMITH" },
+    { id: "2101215044", surname: "SMITH", firstname: "VERO", othername: "A", gender: "Female", dob: "2005-02-08", fullName: "VERO A SMITH" },
+    { id: "2101215045", surname: "TAWIAH", firstname: "HELENA", othername: "B", gender: "Female", dob: "2007-06-19", fullName: "HELENA B TAWIAH" },
+    { id: "2101215046", surname: "THOMAS", firstname: "ROSE", othername: "K", gender: "Female", dob: "1999-03-06", fullName: "ROSE K THOMAS" },
+    { id: "2101215047", surname: "THOMAS", firstname: "RUTH", othername: "N", gender: "Female", dob: "2005-09-07", fullName: "RUTH N THOMAS" },
+    { id: "2101215048", surname: "TURAY", firstname: "ASHA", othername: "", gender: "Female", dob: "2005-08-20", fullName: "ASHA TURAY" },
+    { id: "2101215049", surname: "WALATEE", firstname: "ROCHEFORTE", othername: "J", gender: "Male", dob: "2008-12-08", fullName: "ROCHEFORTE J WALATEE" },
+    { id: "2101215050", surname: "WILLIAM", firstname: "PRINCESS", othername: "", gender: "Female", dob: "2004-10-23", fullName: "PRINCESS WILLIAM" },
+    { id: "2101215051", surname: "WILLIE", firstname: "EZEKIEL", othername: "", gender: "Male", dob: "2001-12-01", fullName: "EZEKIEL WILLIE" },
+    { id: "2101215052", surname: "WILSON", firstname: "BEATRICE", othername: "", gender: "Female", dob: "2003-04-23", fullName: "BEATRICE WILSON" },
+    { id: "2101215053", surname: "WONLEAH", firstname: "PRAISE", othername: "", gender: "Female", dob: "2005-03-28", fullName: "PRAISE WONLEAH" },
+    { id: "2101215054", surname: "YOUNG", firstname: "ANTHONY", othername: "D", gender: "Male", dob: "2004-09-17", fullName: "ANTHONY D YOUNG" }
+  ];
+
+  function formatDate(dateStr) {
+    if (!dateStr) return "N/A";
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function getImagePath(studentId) {
+    return `${studentId}.jpg`;
+  }
+
+  const searchInput = document.getElementById('studentIdInput');
+  const searchBtn = document.getElementById('searchBtn');
+  const errorDiv = document.getElementById('errorMessage');
+  const placeholderDiv = document.getElementById('placeholderInfo');
+  const liveCardDiv = document.getElementById('liveStudentCard');
+  const studentPhoto = document.getElementById('studentPhoto');
+  const studentNameSpan = document.getElementById('studentName');
+  const studentIdDisplay = document.getElementById('studentIdDisplay');
+  const studentGenderBadge = document.getElementById('studentGenderBadge');
+  const studentDOBSpan = document.getElementById('studentDOB');
+  const studentsListContainer = document.getElementById('studentsListContainer');
+  const filterInput = document.getElementById('studentListFilter');
+  const studentCountBadge = document.getElementById('studentCountBadge');
+
+  let currentDisplayedStudent = null;
+
+  function showError(message) {
+    errorDiv.textContent = message || 'Student ID not found! Please check the number.';
+    errorDiv.style.display = 'block';
+    setTimeout(() => { errorDiv.style.display = 'none'; }, 2800);
+  }
+
+  function renderStudentCard(student) {
+    if (!student) {
+      placeholderDiv.style.display = 'block';
+      liveCardDiv.style.display = 'none';
+      return;
+    }
+    studentNameSpan.innerText = student.fullName;
+    studentIdDisplay.innerText = student.id;
+    studentDOBSpan.innerText = formatDate(student.dob);
+    
+    // Gender badge styling
+    if (student.gender === 'Male') {
+      studentGenderBadge.className = 'gender-badge-male px-3 py-1 rounded-pill small fw-semibold';
+      studentGenderBadge.innerHTML = '<i class="fas fa-mars me-1"></i> Male';
+    } else {
+      studentGenderBadge.className = 'gender-badge-female px-3 py-1 rounded-pill small fw-semibold';
+      studentGenderBadge.innerHTML = '<i class="fas fa-venus me-1"></i> Female';
+    }
+    
+    const imgPath = getImagePath(student.id);
+    studentPhoto.src = imgPath;
+    studentPhoto.alt = `${student.fullName} portrait`;
+    studentPhoto.onerror = function() {
+      this.src = 'https://placehold.co/400x400?text=📷+No+Photo';
+      this.onerror = null;
+    };
+    
+    placeholderDiv.style.display = 'none';
+    liveCardDiv.style.display = 'block';
+    currentDisplayedStudent = student;
+    liveCardDiv.classList.add('animate__animated', 'animate__fadeInUp');
+    setTimeout(() => liveCardDiv.classList.remove('animate__animated', 'animate__fadeInUp'), 700);
+  }
+
+  function findStudentById(id) {
+    const trimmed = id.trim();
+    return studentsRaw.find(s => s.id === trimmed);
+  }
+
+  function handleSearch() {
+    let rawId = searchInput.value.trim();
+    if (rawId === "") {
+      showError("Please enter a student ID (e.g., 2101215001)");
+      renderStudentCard(null);
+      return;
+    }
+    const student = findStudentById(rawId);
+    if (student) {
+      renderStudentCard(student);
+      document.querySelector('.student-card')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      highlightStudentInList(student.id);
+    } else {
+      showError(`ID ${rawId} not recognized. Use 2101215001 - 2101215054`);
+      renderStudentCard(null);
+    }
+  }
+
+  function highlightStudentInList(studentId) {
+    const items = document.querySelectorAll('.list-group-student');
+    items.forEach(item => {
+      if (item.getAttribute('data-id') === studentId) {
+        item.classList.add('active-highlight');
+        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        item.classList.remove('active-highlight');
+      }
+    });
+  }
+
+  function buildStudentList(filterText = "") {
+    const lowerFilter = filterText.toLowerCase();
+    let filtered = studentsRaw;
+    if (lowerFilter !== "") {
+      filtered = studentsRaw.filter(s => 
+        s.fullName.toLowerCase().includes(lowerFilter) || s.id.includes(lowerFilter)
+      );
+    }
+    studentCountBadge.innerText = filtered.length;
+    if (filtered.length === 0) {
+      studentsListContainer.innerHTML = `<div class="text-center p-4 text-muted"><i class="fas fa-user-slash"></i> No matching students</div>`;
+      return;
+    }
+    studentsListContainer.innerHTML = "";
+    filtered.forEach(student => {
+      const listItem = document.createElement('div');
+      listItem.className = "list-group-item list-group-student d-flex justify-content-between align-items-center p-3 border-0 border-bottom bg-transparent";
+      listItem.setAttribute('data-id', student.id);
+      listItem.innerHTML = `
+        <div class="d-flex align-items-center gap-3">
+          <div class="bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+            <i class="fas fa-user-graduate fa-lg text-secondary"></i>
+          </div>
+          <div>
+            <strong class="d-block" style="color:#1e3c2c;">${student.fullName}</strong>
+            <small class="text-muted font-monospace">ID: ${student.id}</small>
+          </div>
+        </div>
+        <i class="fas fa-chevron-right text-warning opacity-75"></i>
+      `;
+      listItem.addEventListener('click', (e) => {
+        e.preventDefault();
+        searchInput.value = student.id;
+        renderStudentCard(student);
+        highlightStudentInList(student.id);
+        document.querySelector('.student-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      studentsListContainer.appendChild(listItem);
+    });
+    if (currentDisplayedStudent) {
+      highlightStudentInList(currentDisplayedStudent.id);
+    }
+  }
+
+  function init() {
+    buildStudentList("");
+    searchBtn.addEventListener('click', handleSearch);
+    searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSearch(); });
+    filterInput.addEventListener('input', (e) => { buildStudentList(e.target.value); });
+    renderStudentCard(null);
+  }
+
+  init();
+  console.log("✅ Grace Assembly Portal Ready | 54 Students Loaded | Photos: ID.jpg");
+</script>
+</body>
+</html>
